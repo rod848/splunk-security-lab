@@ -1,0 +1,28 @@
+# SPLUNK SECURITY LAB - SAVED SEARCHES
+# Author: Rodrigo García Sánchez
+# Description: SPL queries used to build the SOC Dashboard for SSH Analysis.
+
+# --------------------------------------------------------
+# 1. Top Malicious IPs (Pie Chart)
+# --------------------------------------------------------
+# Identifies source IPs with high failure rates using Regex extraction.
+source="*server_auth.log*" "Failed password"
+| rex "from (?<src_ip>\S+) port"
+| stats count by src_ip
+| sort - count
+
+# --------------------------------------------------------
+# 2. Attack Timeline (Column Chart)
+# --------------------------------------------------------
+# Visualizes the intensity of attacks over time intervals (30m).
+source="*server_auth.log*" "Failed password"
+| rex "for (?<user>\S+) from"
+| timechart span=30m count by user
+
+# --------------------------------------------------------
+# 3. Targeted Users (Bar Chart)
+# --------------------------------------------------------
+# Ranks the usernames most frequently attempted by attackers.
+source="*server_auth.log*" "Failed password"
+| rex "for (?<user>\S+) from"
+| top limit=5 user

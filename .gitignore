@@ -1,0 +1,11 @@
+# Ignorar archivos del sistema
+.DS_Store
+
+# Ignorar archivos de datos generados (Logs y CSVs)
+*.log
+*.csv
+server_auth.log
+
+# Ignorar caché de Python
+__pycache__/
+*.py[cod]
